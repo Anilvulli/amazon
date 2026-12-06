@@ -1,0 +1,85 @@
+<div class="orders-container">
+  <div class="orders-header">
+    <div>
+      <h2>My Orders</h2>
+      <p>Track, manage and view your purchases.</p>
+    </div>
+
+    <a routerLink="/products" class="continue-btn">
+      Continue Shopping
+    </a>
+  </div>
+  <div *ngIf="orders.length === 0" class="empty-orders">
+    <div class="empty-icon">📦</div>
+    <h3>No orders yet!</h3>
+    <p>
+      Looks like you haven't placed any orders.
+      Start shopping and your orders will appear here.
+    </p>
+    <a routerLink="/products" class="shop-btn">
+      Start Shopping
+    </a>
+  </div>
+  <div *ngFor="let order of orders" class="order-card">
+    <div class="order-top">
+      <div class="order-info">
+        <span class="order-label">ORDER ID</span>
+        <strong>#{{ order.id }}</strong>
+      </div>
+      <div class="order-info">
+        <span class="order-label">ORDER DATE</span>
+        <strong>{{ order.orderDate | date:'mediumDate' }}</strong>
+      </div>
+      <div class="order-info">
+        <span class="order-label">TOTAL AMOUNT</span>
+        <strong class="order-total">₹{{ order.total }}</strong>
+      </div>
+      <div class="order-status"
+           [ngClass]="{
+             'pending': order.status === 'Pending',
+             'shipped': order.status === 'Shipped',
+             'delivered': order.status === 'Delivered',
+             'cancelled': order.status === 'Cancelled'
+           }">
+        {{ order.status }}
+      </div>
+    </div>
+    <div class="order-body">
+      <div class="products-section">
+        <h5>Ordered Products</h5>
+        <div *ngFor="let item of order.items" class="product-item">
+          <img [src]="item.product.image" [alt]="item.product.name" class="product-image">
+          <div class="product-details">
+            <h6>{{ item.product.name }}</h6>
+            <p>Quantity: {{ item.quantity }}</p>
+            <strong>
+              ₹{{ item.product.price * item.quantity }}
+            </strong>
+          </div>
+        </div>
+      </div>
+      <div class="delivery-section">
+        <h5>Delivery Details</h5>
+        <p><strong>{{ order.customerName }}</strong></p>
+        <p>{{ order.phone }}</p>
+        <p>{{ order.email }}</p>
+        <p>
+          {{ order.address }},
+          {{ order.city }} - {{ order.pincode }}
+        </p>
+      </div>
+    </div>
+    <div class="order-footer">
+      <div>
+        <span class="footer-label">Payment Method</span>
+        <strong>Cash on Delivery</strong>
+      </div>
+      <button *ngIf="order.status === 'Pending'" class="cancel-btn" (click)="cancelOrder(order.id)">
+        Cancel Order
+      </button>
+      <span *ngIf="order.status === 'Cancelled'" class="cancelled-message">
+        Order Cancelled
+      </span>
+    </div>
+  </div>
+</div>

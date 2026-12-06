@@ -1,0 +1,81 @@
+<div class="product-page">
+  <div class="page-heading">
+    <h2>Amazon Shopping</h2>
+    <p>Explore our latest products and best deals.</p>
+  </div>
+  <div class="shop-container">
+    <aside class="filter-sidebar">
+      <h3>Filters</h3>
+      <h4>Categories</h4>
+      @for (category of categories; track category) {
+        <label class="filter-option">
+          <input type="radio" name="category" [checked]="selectedCategory === category" (change)="filterCategory(category)">
+          {{ category }}
+        </label>
+      }
+      <hr>
+      <h4>Customer Rating</h4>
+      <select [(ngModel)]="minRating" (change)="filterRating()">
+        <option [ngValue]="0">All Ratings</option>
+        <option [ngValue]="3">3 Stars & Above</option>
+        <option [ngValue]="4">4 Stars & Above</option>
+        <option [ngValue]="4.5">4.5 Stars & Above</option>
+      </select>
+      <hr>
+      <h4>Sort By Price</h4>
+      <select [(ngModel)]="sortOption" (change)="sortProducts()">
+        <option value="">Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+      <button class="clear-btn" (click)="clearFilters()">
+        Clear Filters
+      </button>
+    </aside>
+    <main class="products-container">
+      <div class="products-toolbar">
+        <div>
+          <h2>All Products</h2>
+          <p>
+            {{ filteredProducts.length }} products found
+          </p>
+        </div>
+        <input type="text" placeholder="Search products..." [(ngModel)]="searchText" (input)="searchProducts()">
+      </div>
+      <div class="product-grid">
+        @for (product of filteredProducts; track product.id) {
+          <div class="product-card">
+            <div class="product-image">
+              <img [src]="product.image" [alt]="product.name">
+            </div>
+            <div class="product-info">
+              <h3>{{ product.name }}</h3>
+              <p class="category">
+                {{ product.category }}
+              </p>
+              <p class="rating">⭐ {{ product.rating }} /</p>
+              <h3 class="price">
+                ₹{{ product.price }}
+              </h3>
+              <p class="old-price">
+                M.R.P: ₹{{ product.oldPrice }}
+              </p>
+              <p class="delivery">
+                FREE delivery available
+              </p>
+              <button class="details-btn" [routerLink]="['/product/', product.id]">View Details</button>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-products">
+            <h3>No products found!</h3>
+            <p>Try another search or change your filters.</p>
+            <button (click)="clearFilters()">
+              Show All Products
+            </button>
+          </div>
+        }
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.card-body h5 {
+  font-weight: 600;
+}
+
+.empty-wishlist {
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.btn-warning {
+  background: #ff9900;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-warning:hover {
+  background: #e68a00;
+}

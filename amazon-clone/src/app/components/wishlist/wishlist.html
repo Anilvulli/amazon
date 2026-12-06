@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2 class="mb-4">❤️ My Wishlist</h2>
+  <div *ngIf="products.length === 0" class="empty-wishlist text-center p-5">
+    <h4>Your wishlist is empty!</h4>
+    <p>Save your favourite products here.</p>
+    <a routerLink="/products" class="btn btn-warning">
+      Continue Shopping
+    </a>
+  </div>
+  <div class="row" *ngIf="products.length > 0">
+    <div class="col-md-4 mb-4" *ngFor="let product of products">
+      <div class="card h-100 shadow-sm">
+        <img [src]="product.image" class="card-img-top" [alt]="product.name">
+        <div class="card-body">
+          <h5>{{ product.name }}</h5>
+          <p class="text-success fw-bold">
+            ₹{{ product.price }}
+          </p>
+          <button class="btn btn-warning w-100 mb-2" (click)="addToCart(product)">
+            Add to Cart
+          </button>
+          <button class="btn btn-outline-danger w-100" (click)="removeProduct(product.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button *ngIf="products.length > 0" class="btn btn-danger mt-3" (click)="clearWishlist()">
+    Clear Wishlist
+  </button>
+</div>

@@ -1,0 +1,26 @@
+.product-image {
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.rating {
+  color: #e47911;
+  font-weight: bold;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: gray;
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+button {
+  margin-top: 10px;
+}

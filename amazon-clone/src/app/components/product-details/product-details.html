@@ -1,0 +1,26 @@
+    <div class="container mt-4" *ngIf = 'product; else notFound'>
+        <div class="row">
+            <div class="col-md-5 text-center">
+                <img [src]="product.image" [alt]="product.name" class="product-image">
+            </div>
+            <div class="col-md-4">
+                <h2>{{ product.name }}</h2>
+                <p class="text-muted"> Category:{{ product.category }}</p>
+                <p class="rating">⭐ {{product.rating}}/5 </p>
+                <h3 class="text-danger"> ₹{{ product.price }}</h3>
+                <p class="óld-price"> M.R.P  ₹{{ product.oldPrice }}</p>
+                <h5>Product Description</h5>
+                <p>{{ product.description }}</p>
+                <button class="btn btn-outline-danger me-2 mb-2" (click)="addToWishlist()">❤️ Add to Wishlist</button>
+                <button class="btn btn-warning me-2" (click)='addToCart()'>Add to cart</button>
+                <button class="btn btn-primary" (click)="buyNow()"> Buy Now</button><br><br>
+                <a routerLink="/products" class="btn btn-outline-secondary">Back to Product</a>
+            </div>
+        </div>
+    </div>
+    <ng-template #notFound>
+        <div class="çontainer mt-5 text-center">
+            <h3>Product Not Found!</h3>
+            <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    </ng-template>

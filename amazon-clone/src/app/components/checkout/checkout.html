@@ -1,0 +1,132 @@
+<div class="checkout-page">
+  <div class="checkout-heading">
+    <h2>Checkout</h2>
+    <p>Review your order and provide delivery details.</p>
+  </div>
+  <div class="checkout-layout">
+    <div class="checkout-left">
+      <div class="checkout-card">
+        <div class="card-heading">
+          <div class="heading-icon">📍</div>
+          <div>
+            <h4>Delivery Address</h4>
+            <p>Where should we deliver your order?</p>
+          </div>
+        </div>
+        <form #checkoutForm="ngForm"
+              (ngSubmit)="placeOrder()">
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label>Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="fullName"
+                [(ngModel)]="customer.fullName"
+                placeholder="Enter your full name"
+                required
+                minlength="3">
+            </div>
+            <div class="form-group full-width">
+              <label>Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                [(ngModel)]="customer.email"
+                placeholder="example@gmail.com"
+                required
+                email>
+            </div>
+            <div class="form-group full-width">
+              <label>Mobile Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                name="phone"
+                [(ngModel)]="customer.phone"
+                placeholder="Enter 10-digit mobile number"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                required>
+            </div>
+            <div class="form-group full-width">
+              <label>House No. / Street / Area</label>
+              <textarea
+                class="form-control"
+                name="address"
+                [(ngModel)]="customer.address"
+                placeholder="Enter your complete delivery address"
+                rows="3"
+                required>
+              </textarea>
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" class="form-control" name="city" [(ngModel)]="customer.city" placeholder="Enter city" required>
+            </div>
+            <div class="form-group">
+              <label>PIN Code</label>
+              <input type="text" class="form-control" name="pincode" [(ngModel)]="customer.pincode" placeholder="6-digit PIN"
+                pattern="[0-9]{6}" maxlength="6" required>
+            </div>
+          </div>
+          <div class="address-note">
+            <span>✓</span>
+            Your delivery address is saved for your next order.
+          </div>
+          <button type="submit" class="place-order-btn" [disabled]="checkoutForm.invalid || cartItems.length === 0 || placingOrder">
+            <span>
+              {{ placingOrder ? 'Placing Order...' : 'Place Your Order' }}
+            </span>
+            <span *ngIf="!placingOrder"> → </span>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="checkout-right">
+      <div class="checkout-card summary-card">
+        <div class="card-heading">
+          <div class="heading-icon">🛒</div>
+          <div>
+            <h4>Order Summary</h4>
+            <p>{{ cartItems.length }} product(s) in your order</p>
+          </div>
+        </div>
+        <div class="summary-product" *ngFor="let item of cartItems">
+          <div class="product-image-box">
+            <img [src]="item.product.image" [alt]="item.product.name">
+          </div>
+          <div class="product-info">
+            <h6>{{ item.product.name }}</h6>
+            <p>Quantity: {{ item.quantity }}</p>
+            <strong>
+              ₹{{ item.product.price * item.quantity }}
+            </strong>
+          </div>
+        </div>
+        <div class="summary-divider"></div>
+        <h5 class="price-heading">Price Details</h5>
+        <div class="price-row">
+          <span>Subtotal</span>
+          <strong>₹{{ total }}</strong>
+        </div>
+        <div class="price-row">
+          <span>Delivery Charges</span>
+          <strong class="free-delivery">FREE</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="grand-total">
+          <strong>Grand Total</strong>
+          <strong>₹{{ total }}</strong>
+        </div>
+        <div class="delivery-message">
+          🎉 Congratulations! You get FREE delivery.
+        </div>
+        <a routerLink="/cart" class="back-cart-btn">
+          ← Back to Cart
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

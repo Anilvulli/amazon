@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <div class="home-page">
+  <section class="hero-banner">
+    <div>
+      <h1>Welcome to Amazon</h1>
+      <h2>Great deals. Great shopping.</h2>
+      <p>Discover amazing products at affordable prices.</p>
+      <a routerLink="/products" class="shop-btn">
+        Shop Now
+      </a>
+    </div>
+  </section>
+  <section class="category-section">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+      <a routerLink="/products" class="category-card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Mobiles">
+        <h3>Mobiles</h3>
+      </a>
+      <a routerLink="/products" class="category-card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" alt="Headphones">
+        <h3>Electronics</h3>
+      </a>
+      <a routerLink="/products" class="category-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" alt="Shoes">
+        <h3>Fashion</h3>
+      </a>
+      <a routerLink="/products" class="category-card">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="Laptop">
+        <h3>Computers</h3>
+      </a>
+    </div>
+  </section>
+  <section class="products-section">
+    <h2>Today's Best Deals</h2>
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <div class="product-card">
+          <a [routerLink]="['/product', product.id]">
+            <img [src]="product.image" [alt]="product.name">
+          </a>
+          <h3>{{ product.name }}</h3>
+          <p class="rating">⭐ {{ product.rating }} / 5</p>
+          <p class="price">
+            ₹{{ product.price }}
+          </p>
+          <p class="old-price">
+            M.R.P: ₹{{ product.oldPrice }}
+          </p>
+          <a [routerLink]="['/product', product.id]" class="view-btn">
+            View Product
+          </a>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+</body>
+</html>

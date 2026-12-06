@@ -1,0 +1,27 @@
+.card {
+  border: none;
+  border-radius: 10px;
+}
+.card h2 {
+  font-weight: 700;
+}
+h2, h4 {
+  font-weight: 600;
+}
+.form-control,
+.form-select {
+  border-radius: 6px;
+}
+.table {
+  vertical-align: middle;
+}
+.table th,
+.table td {
+  padding: 12px;
+}
+button {
+  border-radius: 5px;
+}
+img {
+  border-radius: 5px;
+}

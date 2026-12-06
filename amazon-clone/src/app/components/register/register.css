@@ -1,0 +1,44 @@
+.register-container {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: #f3f3f3;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.register-card h2 {
+  text-align: center;
+  font-weight: 700;
+}
+
+.register-card > p {
+  text-align: center;
+  color: #666;
+}
+
+.register-card label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.register-card button {
+  font-weight: 600;
+  padding: 10px;
+}
+
+.login-link {
+  margin-top: 20px;
+  text-align: center;
+}

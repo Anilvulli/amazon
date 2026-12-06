@@ -1,0 +1,133 @@
+.home-page {
+  background: #e3e6e6;
+  min-height: 100vh;
+  padding-bottom: 30px;
+}
+
+.hero-banner {
+  min-height: 320px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.1)),
+    url('https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1400')
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 40px 8%;
+  color: white;
+}
+
+.hero-banner h1 {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.hero-banner h2 {
+  font-size: 25px;
+}
+
+.shop-btn,
+.view-btn {
+  display: inline-block;
+  background: #ffd814;
+  color: #111;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+.category-section,
+.products-section {
+  background: white;
+  margin: 20px;
+  padding: 25px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  text-align: center;
+  text-decoration: none;
+  color: #111;
+}
+
+.category-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+  transition: .3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px #0002;
+  transform: translateY(-3px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-card h3 {
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.rating {
+  color: #e69500;
+}
+
+.price {
+  color: #b12704;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.old-price {
+  color: #777;
+  text-decoration: line-through;
+}
+
+@media(max-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-banner h1 {
+    font-size: 28px;
+  }
+}
+
+@media(max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-section,
+  .products-section {
+    margin: 10px;
+    padding: 12px;
+  }
+}

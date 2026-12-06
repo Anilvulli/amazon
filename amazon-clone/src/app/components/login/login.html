@@ -1,0 +1,31 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Login</h2>
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+          <div class="mb-3">
+            <label>Email Address</label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="email" placeholder="Enter your email" required email>
+          </div>
+          <div class="mb-2">
+            <label>Password</label>
+            <input type="password" class="form-control" name="password" [(ngModel)]="password" placeholder="Enter your password" required>
+          </div>
+          <div class="text-end mb-3">
+            <a routerLink="/forgot-password">
+              Forgot Password?
+            </a>
+          </div>
+          <button type="submit" class="btn btn-warning w-100" [disabled]="loginForm.invalid">
+            Login
+          </button>
+        </form>
+        <p class="text-center mt-3">
+          Don't have an account?
+          <a routerLink="/register">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<nav class="amazon-navbar">
+  <div class="nav-logo">
+    <a routerLink="/">
+      <span class="amazon-text">amazon</span>
+      <small>.in</small>
+    </a>
+  </div>
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      Home
+    </a>
+    <a routerLink="/products" routerLinkActive="active">
+      Products
+    </a>
+  </div>
+  <form class="search-box" (ngSubmit)="searchProducts()">
+    <input type="text"  name="search" [(ngModel)]="searchText" placeholder="Search Amazon products...">
+    <button type="submit" class="search-btn">
+      🔍
+    </button>
+  </form>
+  <div class="nav-auth">
+    <ng-container *ngIf="auth.isLoggedIn(); else guestLinks">
+      <span class="welcome-user">
+        👤 Hello, {{ auth.getCurrentUser()?.name }}
+      </span>
+      <a *ngIf="auth.isAdmin()" routerLink="/admin">
+        Admin
+      </a>
+
+      <button type="button" class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </ng-container>
+    <ng-template #guestLinks>
+      <a routerLink="/login">
+        👤 Login
+      </a>
+      <a routerLink="/register">
+        Register
+      </a>
+    </ng-template>
+  </div>
+  <a routerLink="/wishlist" class="nav-icon">
+    <span class="heart-icon">♡</span>
+    <span>Wishlist</span>
+  </a>
+  <a routerLink="/cart" class="nav-icon cart-link">
+    <span class="cart-symbol">🛒</span>
+    <span class="cart-count">
+      {{ (cartCount$ | async) ?? 0 }}
+    </span>
+    <span>Cart</span>
+  </a>
+  <a routerLink="/orders" class="nav-icon">
+    📦 My Orders
+  </a>
+</nav>
